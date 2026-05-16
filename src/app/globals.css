@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --twinkle-duration: 4s;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Animated Starry Background Styles */
+.stars-wrapper {
+  position: relative;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#16161d, #1f1f3a, #3b2f4a);
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+}
+
+.stars:nth-child(2) {
+  animation-delay: calc(var(--twinkle-duration) * -0.33);
+}
+
+.stars:nth-child(3) {
+  animation-delay: calc(var(--twinkle-duration) * -0.66);
+}
+
+@keyframes twinkle {
+  25% {
+    opacity: 0;
+  }
+}
+
+.star {
+  fill: white;
+}
+
+.star:nth-child(3n) {
+  opacity: 0.8;
+}
+
+.star:nth-child(7n) {
+  opacity: 0.6;
+}
+
+.star:nth-child(13n) {
+  opacity: 0.4;
+}
+
+.star:nth-child(19n) {
+  opacity: 0.2;
+}
+
+.comet {
+  transform-origin: center center;
+  animation: comet 10s linear infinite;
+}
+
+@keyframes comet {
+  0%,
+  40% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: translateX(-100vmax);
+    opacity: 0;
+  }
+}
+
+.comet-b {
+  animation-delay: -3.3s;
+}
+
+.comet-c {
+  animation-delay: -5s;
+}
+
+.galaxy-bg {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a; /* Default dark background */
+  transition: all 0.5s ease;
+}
+
+.galaxy-bg:hover {
+  background: radial-gradient(
+    circle at center, 
+    rgba(240, 0, 170, 0.8), 
+    rgba(0, 102, 255, 0.8)
+  );
+}
+
+/* Many small stars scattered using a big multiple-radial-gradient */
+.galaxy-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 10% 20%, white 80%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 20% 50%, white 80%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 30% 40%, white 80%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 45% 70%, white 80%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 60% 15%, white 80%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 70% 80%, white 80%, transparent 100%),
+    radial-gradient(1px 1px at 85% 60%, white 80%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 30%, white 80%, transparent 100%),
+    radial-gradient(0.5px 0.5px at 25% 65%, white 80%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 35% 25%, white 80%, transparent 100%),
+    radial-gradient(0.6px 0.6px at 55% 45%, white 80%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 65% 75%, white 80%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 75% 35%, white 80%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 90% 55%, white 80%, transparent 100%);
+  background-repeat: repeat;
+  background-size: 200% 200%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease;
+}
+
+.galaxy-bg:hover::before {
+  opacity: 0.8;
+}
+
+/* Add some larger "twinkling" stars */
+.galaxy-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(3px 3px at 20% 30%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 40% 60%, white 50%, transparent 100%),
+    radial-gradient(4px 4px at 60% 20%, white 50%, transparent 100%),
+    radial-gradient(3px 3px at 80% 70%, white 50%, transparent 100%);
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease;
+}
+
+.galaxy-bg:hover::after {
+  opacity: 0.9;
+  animation: twinkle 3s infinite alternate ease-in-out;
+}
+
+/* Gentle twinkle animation */
+@keyframes twinkle {
+  0% {
+    opacity: 0.7;
+    filter: brightness(0.8);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+  100% {
+    opacity: 0.7;
+    filter: brightness(0.8);
+  }
+}
+
+/* Add some subtle nebula effects */
+.galaxy-bg .nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.galaxy-bg:hover .nebula {
+  opacity: 0.3;
+}
+
+.galaxy-bg .nebula-1 {
+  width: 200px;
+  height: 200px;
+  background: rgba(100, 0, 255, 0.5);
+  top: 20%;
+  left: 10%;
+}
+
+.galaxy-bg .nebula-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 0, 200, 0.4);
+  bottom: 10%;
+  right: 15%;
+}
+
+.galaxy-bg .nebula-3 {
+  width: 150px;
+  height: 150px;
+  background: rgba(0, 200, 255, 0.3);
+  top: 50%;
+  left: 50%;
+}
+
+/* Add these styles to your global CSS */
+body {
+  overflow-x: hidden;
+}
+
+/* Timeline item hover effect */
+.timeline-item:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+/* FAQ card enhancements */
+.faq-card {
+  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.faq-card:hover {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(0, 191, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 50px;
+  border: 2px solid white;
+  border-radius: 15px;
+  opacity: 0.7;
+}
+
+.scroll-indicator::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+}
+
+/* Liquid ripple effect for hero section */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
